@@ -62,6 +62,12 @@ if (result != ConnectionResult.SUCCESS)
 
 If the error can be resolved you have several options on getting your user to resolve the error.
 
+- Create your own UI using the error description (`getErrorString(int)`) and then call `attemptResolution(int)` to resolve the error:
+
+```as3
+GoogleApiAvailability.instance.attemptResolution( result );
+```
+
 - Display a native **dialog** to redirect the user to the resolution:
 
 ```as3
@@ -74,11 +80,10 @@ GoogleApiAvailability.instance.showErrorDialog( result );
 GoogleApiAvailability.instance.showErrorNotification( result );
 ```
 
-- Create your own UI using the error description (`getErrorString(int)`) and then call `attemptResolution(int)` to resolve the error:
-
-```as3
-GoogleApiAvailability.instance.attemptResolution( result );
-```
+>
+> In our experience, the `showErrorDialog()` and `showErrorNotification()` calls can be unreliable. 
+> We suggest utilising the `attemptResolution()` call and your own UI.
+>
 
 
 ## Example
@@ -90,7 +95,7 @@ if (result != ConnectionResult.SUCCESS)
 {
     if (GoogleApiAvailability.instance.isUserRecoverableError( result ))
     {
-        GoogleApiAvailability.instance.showErrorDialog( result );
+        GoogleApiAvailability.instance.attemptResolution( result );
     }
     else
     {
@@ -102,3 +107,19 @@ else
     trace( "Google Play Services are Available" );
 }
 ```
+
+
+
+## Version
+
+You can retrieve the version of the Google Play Services installed on the device by calling the `getInstalledGooglePlayServicesVersion()` function.
+
+```as3
+var gpsVersion:Number = GoogleApiAvailability.instance.getInstalledGooglePlayServicesVersion();
+```
+
+This numeric value will correspond to the version of the Google Play Services package installed on the device, you can use this if you need to determine a minimum version for your application and react accordingly.
+
+
+
+
