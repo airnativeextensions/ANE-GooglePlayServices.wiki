@@ -3,7 +3,15 @@
 
 ---
 
+## Base
 
-1. [[API Availability|API Availability]]
+- [[API Availability|API Availability]]
+
+
+---
+
+## Licensing
+
+- [[App Licensing|Licensing]]
 
 

@@ -1,5 +1,5 @@
 
-## The Google API Availability Helper
+# Google API Availability Helper
 
 The `GoogleApiAvailability` class is a helper class for verifying that the Google Play services APK is available and up-to-date on this device.
 
