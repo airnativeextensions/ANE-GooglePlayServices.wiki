@@ -6,6 +6,7 @@
 ## Base
 
 - [[API Availability|API Availability]]
+- [[Provider Installer|Provider Installer]]
 
 
 ---
